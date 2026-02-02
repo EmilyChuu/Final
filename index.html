@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You 💛</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background-color: #fff4b3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: 'Arial', sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Heart Animation */
+    .heart {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      background: red;
+      transform: rotate(-45deg);
+      animation: float 3s infinite ease-in-out, pulse 1s infinite alternate;
+    }
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      background: red;
+      border-radius: 50%;
+    }
+    .heart::before { top: -25px; left: 0; }
+    .heart::after { left: 25px; top: 0; }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(-45deg); opacity: 1; }
+      100% { transform: translateY(-600px) rotate(-45deg); opacity: 0; }
+    }
+
+    @keyframes pulse {
+      0% { transform: rotate(-45deg) scale(1); }
+      100% { transform: rotate(-45deg) scale(1.2); }
+    }
+
+    /* Butterflies / small hearts */
+    .butterfly {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: pink;
+      border-radius: 50%;
+      animation: fly linear infinite;
+    }
+    @keyframes fly {
+      0% { transform: translate(0, 0); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translate(500px, -800px); opacity: 0; }
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 1.5rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background-color: #ffcc33;
+      color: #333;
+      margin: 10px;
+      z-index: 2;
+      position: relative;
+    }
+
+    #message {
+      font-size: 3rem;
+      color: #333;
+      margin-top: 30px;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+      z-index: 2;
+      position: relative;
+    }
+
+    /* Fireworks */
+    .firework {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: orange;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: explode 1s ease-out forwards;
+    }
+
+    @keyframes explode {
+      0% { transform: scale(1) translate(0,0); opacity: 1; }
+      100% { transform: scale(2) translate(var(--x), var(--y)); opacity: 0; }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      top: 0;
+      left: 50%;
+      opacity: 1;
+      pointer-events: none;
+      transform: translateX(0) rotate(0deg);
+      animation: confetti-fall 3s forwards;
+      background: linear-gradient(45deg, red, orange, yellow, green, blue, purple);
+    }
+
+    @keyframes confetti-fall {
+      0% { transform: translateX(0) translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateX(var(--x)) translateY(800px) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+<h1>KoKo 💕</h1>
+    <h2>Will you love Pika forever?</h2>
+  <div>
+    <button id="yesBtn">Yes 💛</button>
+    <button id="noBtn">No 😢</button>
+  </div>
+  <div id="message">💕</div>
+
+  
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const message = document.getElementById('message');
+    const chime = document.getElementById('chime');
+
+    // Heart & Butterfly Generator
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.animationDuration = 2 + Math.random() * 3 + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 3000);
+    }
+
+    function createButterfly() {
+      const butterfly = document.createElement('div');
+      butterfly.className = 'butterfly';
+      butterfly.style.left = Math.random() * window.innerWidth + 'px';
+      butterfly.style.animationDuration = 3 + Math.random() * 3 + 's';
+      document.body.appendChild(butterfly);
+      setTimeout(() => butterfly.remove(), 4000);
+    }
+
+    setInterval(createHeart, 500);
+    setInterval(createButterfly, 700);
+
+    // Fireworks Generator
+    function firework(x, y) {
+      for (let i = 0; i < 40; i++) {
+        const f = document.createElement('div');
+        f.className = 'firework';
+        f.style.left = x + 'px';
+        f.style.top = y + 'px';
+        const angle = Math.random() * 2 * Math.PI;
+        const radius = Math.random() * 150 + 50;
+        f.style.setProperty('--x', radius * Math.cos(angle) + 'px');
+        f.style.setProperty('--y', radius * Math.sin(angle) + 'px');
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 1500);
+      }
+    }
+
+    // Confetti Generator
+    function createConfetti() {
+      for(let i=0; i<50; i++){
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.setProperty('--x', (Math.random()*600 - 300) + 'px');
+        c.style.left = (window.innerWidth/2) + 'px';
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(), 3000);
+      }
+    }
+
+    // Yes button click
+    yesBtn.addEventListener('click', () => {
+      message.style.opacity = 1;
+      firework(window.innerWidth/2, window.innerHeight/2);
+      createConfetti();
+      
+    });
+
+    // No button runaway
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.position = 'absolute';
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    });
+  </script>
+</body>
+</html>
